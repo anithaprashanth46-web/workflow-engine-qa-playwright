@@ -9,12 +9,11 @@ test('workflow retries on failure', async () => {
     email: 'test@test.com'
   });
 
-  // ✅ WAIT until workflow completes
+  // WAIT until workflow completes
   await waitForCompletion(getStatus, res.workflowId);
 
   const final = await getStatus(res.workflowId);
 
-  // ✅ Defensive check
   expect(typeof final.retries).toBe('number');
   expect(final.retries).toBeLessThanOrEqual(3);
 });
